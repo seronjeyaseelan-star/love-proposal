@@ -1,0 +1,86 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Create Love Proposal 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:sans-serif;
+    color:#fff;
+}
+.card{
+    width:90%;
+    max-width:400px;
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+}
+input,textarea{
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+}
+button{
+    border:none;
+    border-radius:25px;
+    padding:12px;
+    width:100%;
+    background:#fff;
+    color:#ff4d6d;
+    font-size:16px;
+    cursor:pointer;
+}
+.link{
+    margin-top:15px;
+    background:#fff;
+    color:#333;
+    padding:10px;
+    border-radius:10px;
+    word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💖 Create Proposal</h2>
+
+    <input id="sender" placeholder="Your Name">
+    <input id="receiver" placeholder="Their Name">
+    <textarea id="msg" placeholder="Love Message (optional)"></textarea>
+
+    <button onclick="generate()">Generate Proposal Link 🔗</button>
+
+    <div id="out" class="link" style="display:none"></div>
+</div>
+
+<script>
+function generate(){
+    let s=encodeURIComponent(sender.value);
+    let r=encodeURIComponent(receiver.value);
+    let m=encodeURIComponent(msg.value);
+
+    if(!s||!r){alert("Enter names");return;}
+
+    // 🔗 CHANGE THIS TO YOUR HOSTED PROPOSAL PAGE
+    let base="proposal.html";
+
+    let link=`${base}?s=${s}&r=${r}&m=${m}`;
+    out.style.display="block";
+    out.innerText=link;
+}
+</script>
+
+</body>
+</html>

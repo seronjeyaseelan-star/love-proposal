@@ -1,0 +1,113 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Proposal 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#ff9a9e);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:sans-serif;
+    color:#fff;
+}
+
+/* FULL SCREEN HEARTS */
+.heart{
+    position:absolute;
+    font-size:28px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh)}
+    to{transform:translateY(110vh)}
+}
+
+.card{
+    z-index:2;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:420px;
+}
+
+button{
+    border:none;
+    border-radius:30px;
+    padding:12px 25px;
+    font-size:16px;
+    margin:10px;
+    cursor:pointer;
+}
+.accept{background:#fff;color:#ff4d6d}
+.ignore{background:#ff4d6d;color:#fff;position:relative}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2 id="text"></h2>
+    <p id="custom"></p>
+
+    <button class="accept" onclick="accept()">Accept 💖</button>
+    <button class="ignore" id="ignore" onclick="ignore()">Ignore 😜</button>
+</div>
+
+<script>
+// 🌸 FULL SCREEN HEART RAIN
+function hearts(icon,speed){
+    for(let i=0;i<25;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerText=icon;
+        h.style.left=Math.random()*100+"%";
+        h.style.animationDuration=(speed+Math.random()*speed)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+setInterval(()=>hearts("💖",6),2000);
+
+// 📥 READ DATA FROM LINK
+let p=new URLSearchParams(location.search);
+let sender=p.get("s")||"Someone";
+let receiver=p.get("r")||"You";
+let msg=p.get("m")||"";
+
+text.innerText=`${receiver}, ${sender} has something special to ask 💞`;
+custom.innerText=msg;
+
+// ❌ IGNORE
+let tries=0;
+function ignore(){
+    tries++;
+    hearts("💔",3);
+    let b=document.getElementById("ignore");
+    b.style.left=Math.random()*120+"px";
+    b.style.top=Math.random()*40+"px";
+
+    if(tries>=3){
+        text.innerText="💔 Maybe some love stays unspoken";
+        custom.innerText="";
+    }
+}
+
+// ✅ ACCEPT
+function accept(){
+    text.innerText="💖 Love Accepted 💖";
+    custom.innerText=`${receiver} accepted ${sender}'s love ✨`;
+    setInterval(()=>hearts("💖",2),300);
+}
+</script>
+
+</body>
+</html>
